@@ -8,7 +8,7 @@ let package = Package(
     name: "ConformanceHarness",
     platforms: [.macOS(.v13)],
     dependencies: [
-        .package(path: ".."),
+        .package(name: "ClaimProofKit", path: ".."),
         // The real DProvenanceKit, held to the 0.8.x interchange surface the
         // bridge was verified against (patch releases only — a minor bump gets
         // an explicit re-verification here). The harness proves — against the
