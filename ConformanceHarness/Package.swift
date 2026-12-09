@@ -18,7 +18,7 @@ let package = Package(
         //
         // Re-verified 0.5.0 → 0.8.0: sections [1]–[6] passed unchanged; section
         // [7] was added because proof packs did not exist before 0.6.
-        .package(url: "https://github.com/Therealdk8890/DProvenanceKit.git", .upToNextMinor(from: "0.8.0"))
+        .package(url: "https://github.com/Therealdk8890/DProvenanceKit.git", .upToNextMinor(from: "0.11.0"))
     ],
     targets: [
         .executableTarget(
