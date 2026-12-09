@@ -1,13 +1,13 @@
 {
-  "originHash" : "5623febab538605f52b798725cfc41df47d7352fc5def29f4239078c3f6de306",
+  "originHash" : "942388dfa6945b82eef5905510f3db7da872f1fa95a14288bd6e48bd0a67662a",
   "pins" : [
     {
       "identity" : "dprovenancekit",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Therealdk8890/DProvenanceKit.git",
       "state" : {
-        "revision" : "c432123e8d213f6a6a8d479f6cdaf5955b7e2ad1",
-        "version" : "0.8.0"
+        "revision" : "e29670e16ec60eb9fdb5e9aa016bcbd92379f5f6",
+        "version" : "0.11.0"
       }
     },
     {
