@@ -12,11 +12,26 @@ This first vertical slice deliberately uses a deterministic lexical verifier. It
 
 ## Run the proof gate
 
+Use Swift 6.0+ from a terminal. The package targets macOS 13+ and iOS 16+.
+For a Python application, start with the [Python SDK](https://github.com/Therealdk8890/ClaimProofKitPython).
+
 ```sh
+git clone https://github.com/Therealdk8890/ClaimProofKit.git
+cd ClaimProofKit
 swift test
-swift run claimproof Fixtures/legal-demo.json
 swift run claimproof benchmark Fixtures/benchmark-v0.1.json
 ```
+
+Now try a [deliberate contradiction](Fixtures/legal-demo.json). The document
+says the court granted an extension, but the cited order says it denied one.
+
+```sh
+swift run claimproof Fixtures/legal-demo.json
+```
+
+Expect a blocked report and exit code `2`. To test the supported case,
+copy the fixture, change `granted` to `denied` in the document and run the
+command against the copy.
 
 The CLI exits with status `0` only when every extracted claim is supported. A blocked report exits with status `2`, which makes it usable as a CI gate.
 
