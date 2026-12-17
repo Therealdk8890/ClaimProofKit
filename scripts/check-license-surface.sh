@@ -34,7 +34,17 @@ if [[ "$missing_header" -ne 0 ]]; then
     exit 1
 fi
 
-stale_matches=$(grep -RInE     --exclude-dir=.git     --exclude-dir=.build     --exclude=LICENSE     --exclude=check-license-surface.sh     'BUSL-1.1|Business Source License|source-available under'     . || true)
+# Only the transition note should name the previous license.
+if ! grep -Fq 'Business Source License 1.1 (BUSL-1.1)' LICENSE_CHANGE.md ||
+   ! grep -Fq 'Apache-2.0' LICENSE_CHANGE.md; then
+    printf 'license surface check failed: incomplete license history\n' >&2
+    exit 1
+fi
+
+stale_matches=$(grep -RInE --exclude-dir=.git --exclude-dir=.build \
+    --exclude=LICENSE --exclude=check-license-surface.sh \
+    'BUSL-1.1|Business Source License|source-available under' . |
+    grep -v '^\./LICENSE_CHANGE\.md:' || true)
 
 if [[ -n "$stale_matches" ]]; then
     printf '%s\n' "$stale_matches" >&2
